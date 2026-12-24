@@ -29,3 +29,6 @@ export const EVENEMENTS: Evenement[] = [          // [] = une liste
     categorie: 'sortie', club: 'Club Sport', date: new Date(2027, 1, 13, 7, 30),
     lieu: 'Parking ISET', capacite: 30, placesReservees: 12, gratuit: false },
 ];
+export function estTermine(e: Evenement): boolean {
+  return e.date.getTime() < Date.now(); // date avant maintenant ?
+}

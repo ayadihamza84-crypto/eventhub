@@ -13,3 +13,6 @@ export interface Evenement {
   placesReservees: number; // places déjà prises
   gratuit: boolean;        // true ou false
 }
+export function estTermine(e: Evenement): boolean {
+  return e.date.getTime() < Date.now();
+}

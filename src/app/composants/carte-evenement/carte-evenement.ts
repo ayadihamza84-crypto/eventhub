@@ -1,13 +1,16 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
-import { Evenement } from '../../modeles/evenement';
+import { Component, input, computed } from '@angular/core';
+import { Evenement, estTermine } from '../../modeles/evenement';
+import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 
 @Component({
   selector: 'app-carte-evenement',
-  imports: [DatePipe],
+  imports: [DatePipe, BadgeCategorie],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css',
 })
 export class CarteEvenement {
-  evenement = input.required<Evenement>(); // donnée obligatoire venant du parent
+  evenement = input.required<Evenement>();
+
+  termine = computed(() => estTermine(this.evenement()));
 }
