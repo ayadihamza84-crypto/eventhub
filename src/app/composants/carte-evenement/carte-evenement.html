@@ -1,3 +1,6 @@
+<button (click)="basculerFavori.emit(evenement().id)">
+  {{ favori() ? '★ Retirer des favoris' : '☆ Ajouter aux favoris' }}
+</button>
 <article class="carte" [class.terminee]="termine()"> <!-- classe ajoutée si vrai -->
   <app-badge-categorie [categorie]="evenement().categorie" />
   @if (termine()) { <strong>Terminé</strong> }

@@ -1,5 +1,10 @@
-@for (e of service.evenements(); track e.id) {   <!-- une carte par événement -->
-  <app-carte-evenement [evenement]="e" />        <!-- [ ] envoie e à la carte -->
+<p>Favoris : {{ favoris().length }}</p>
+
+@for (e of service.evenements(); track e.id) {
+  <app-carte-evenement
+    [evenement]="e"
+    [favori]="favoris().includes(e.id)"
+    (basculerFavori)="basculer($event)" />  <!-- $event = l'id envoyé -->
 } @empty {
   <p>Aucun événement ne correspond à votre recherche</p>
 }
