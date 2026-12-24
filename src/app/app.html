@@ -1,2 +1,9 @@
-<h1>{{ title() }}</h1>
-<router-outlet />        <!-- la page Liste s'affiche ici -->
+<app-en-tete />
+<main>
+  <router-outlet />
+</main>
+@defer (on viewport) {
+  <app-pied-page />
+} @placeholder {
+  <div>...</div>
+}
