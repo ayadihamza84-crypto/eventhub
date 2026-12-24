@@ -2,3 +2,4 @@ header { display: flex; justify-content: space-between; align-items: center;
          padding: 8px 24px; background: #1e293b; color: white; }
 a { color: white; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
 a.actif { background: #2563eb; }
+nav { display: flex; align-items: center; gap: 12px; } /* espace entre les éléments */
