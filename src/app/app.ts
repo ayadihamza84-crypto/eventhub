@@ -1,7 +1,13 @@
-import { Component, signal } from '@angular/core'; // outils d'Angular
+import { Component, inject, signal } from '@angular/core'; // outils d'Angular
 import { RouterOutlet } from '@angular/router';    // emplacement des futures pages
+import { Evenements } from './services/evenements';
 
-@Component({
+
+class app {
+ protected readonly service = inject(Evenements);
+}
+
+Component({
   selector: 'app-root',           // la balise <app-root> de index.html
   imports: [RouterOutlet],        // ce que le HTML peut utiliser
   templateUrl: './app.html',      // fichier d'affichage

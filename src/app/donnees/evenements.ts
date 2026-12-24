@@ -15,5 +15,17 @@ export const EVENEMENTS: Evenement[] = [          // [] = une liste
 
   { id: 4, titre: 'Visite du Bardo', description: 'Visite guidée du musée.',
     categorie: 'sortie', club: 'Club Culture', date: new Date(2026, 9, 24, 9, 0),
-    lieu: 'Parking ISET', capacite: 35, placesReservees: 30, gratuit: false }, // passé
+    lieu: 'Parking ISET', capacite: 35, placesReservees: 30, gratuit: false }, 
+      { id: 5, titre: 'Atelier Git', description: 'Les bases de Git en équipe.',
+    categorie: 'atelier', club: 'Club Informatique', date: new Date(2027, 0, 23, 9, 0),
+    lieu: 'Salle Info 3', capacite: 25, placesReservees: 21, gratuit: true },
+  { id: 6, titre: 'Business model', description: 'Construire son modèle économique.',
+    categorie: 'conference', club: 'Club Entrepreneuriat', date: new Date(2027, 1, 3, 14, 0),
+    lieu: 'Amphi B', capacite: 80, placesReservees: 10, gratuit: true },
+  { id: 7, titre: 'Hackathon', description: 'Créer une application en 24 heures.',
+    categorie: 'competition', club: 'Club Informatique', date: new Date(2027, 1, 6, 9, 0),
+    lieu: 'Salle polyvalente', capacite: 40, placesReservees: 18, gratuit: false },
+  { id: 8, titre: 'Randonnée à Zaghouan', description: 'Une journée en nature.',
+    categorie: 'sortie', club: 'Club Sport', date: new Date(2027, 1, 13, 7, 30),
+    lieu: 'Parking ISET', capacite: 30, placesReservees: 12, gratuit: false },
 ];

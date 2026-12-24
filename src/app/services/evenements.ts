@@ -1,0 +1,17 @@
+import { Injectable, signal } from '@angular/core';
+import { EVENEMENTS } from '../donnees/evenements';
+import { Evenement } from '../modeles/evenement';
+
+@Injectable({ providedIn: 'root' })   // une seule copie pour toute l'application
+export class Evenements {
+  // boîte privée : seul le service peut la modifier
+  private _evenements = signal<Evenement[]>(EVENEMENTS);
+
+  // version en lecture seule pour les composants
+  readonly evenements = this._evenements.asReadonly();
+
+  // cherche un événement par son numéro
+  trouver(id: number): Evenement | undefined {
+    return this._evenements().find((e) => e.id === id);
+  }
+}
