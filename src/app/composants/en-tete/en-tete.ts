@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Session } from '../../services/session';
+import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-en-tete',
@@ -11,6 +12,7 @@ import { Session } from '../../services/session';
 export class EnTete {
   protected session = inject(Session);
   private router = inject(Router);
+  protected reservations = inject(Reservations);
 
   deconnecter() {
     this.session.deconnecter();

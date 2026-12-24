@@ -27,4 +27,13 @@ export class Reservations {
     this._reservations.update((l) => [...l, nouvelle]);
     this.evenements.modifierPlaces(evenementId, nbPlaces);
   }
+    // nombre de réservations, pour l'en-tête
+    readonly nombre = computed(() => this.mesReservations().length);
+
+    annuler(id: number) {
+        const r = this.mesReservations().find((x) => x.id === id);
+        if (!r) return;                                       // rien à annuler
+        this._reservations.update((l) => l.filter((x) => x.id !== id));
+        this.evenements.modifierPlaces(r.evenementId, -r.nbPlaces); // libère les places
+    }
 }
