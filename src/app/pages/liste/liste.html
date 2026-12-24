@@ -14,6 +14,7 @@
   <option value="date-desc">Date décroissante</option>
   <option value="places">Places restantes</option>
 </select>
+<div class="grille">
 @for (e of service.evenements() | filtreEvenements: recherche() : categorie() | triEvenements: tri(); track e.id) {
   <app-carte-evenement
     [evenement]="e"
@@ -22,3 +23,4 @@
 } @empty {
   <p>Aucun événement ne correspond à votre recherche</p>
 }
+</div>

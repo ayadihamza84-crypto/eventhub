@@ -1,59 +1,53 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Application Angular 22 de gestion et de réservation des événements des clubs étudiants.
 
-## Development server
-
-To start a local development server, run:
+## Lancement
 
 ```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
+npm install
+ng serve --open
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Comptes de démonstration
 
-## Running unit tests
+| Rôle | E-mail | Mot de passe |
+|---|---|---|
+| Étudiant | etudiant@iset.tn | etudiant123 |
+| Organisateur | club@iset.tn | club123 |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Exigences réalisées
 
-```bash
-ng test
-```
+| Exigence | Description | État |
+|---|---|---|
+| EF-01 | Structure générale | Fait |
+| EF-02 | Liste des événements | Fait |
+| EF-03 | Recherche, filtres et tri | Fait |
+| EF-04 | Détail d'un événement | Fait |
+| EF-05 | Connexion et guards | Fait |
+| EF-06 | Réservation de places | Fait |
+| EF-07 | Mes réservations | Fait |
+| EF-08 | Création d'un événement | Fait |
+| EF-09 | Page introuvable | Fait |
 
-## Running end-to-end tests
+## Bonus
 
-For end-to-end (e2e) testing, run:
+- Liste responsive (grille CSS)
 
-```bash
-ng e2e
-```
+## Captures d'écran
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- [Liste](docs/liste.png)
+- [Détail](docs/detail.png)
+- [Réservation](docs/reservation.png)
+- [Création](docs/creation.png)
 
-## Additional Resources
+## Difficultés rencontrées
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Les fichiers des pipes ont été générés avec le suffixe `-pipe`, puis renommés.
+- Une erreur d'accolades entre deux méthodes d'un service.
+
+## Limites
+
+- L'authentification est simulée côté client : ce n'est pas une sécurité réelle.
+- Les données sont en mémoire : elles sont perdues au rechargement de la page.
