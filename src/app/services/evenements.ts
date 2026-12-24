@@ -14,4 +14,9 @@ export class Evenements {
   trouver(id: number): Evenement | undefined {
     return this._evenements().find((e) => e.id === id);
   }
+  modifierPlaces(id: number, difference: number) {
+  this._evenements.update((liste) =>   // nouveau tableau, sans push
+    liste.map((e) => e.id === id ? { ...e, placesReservees: e.placesReservees + difference } : e),
+  );
+  }
 }
