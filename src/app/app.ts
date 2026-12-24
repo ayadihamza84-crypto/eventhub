@@ -3,11 +3,7 @@ import { RouterOutlet } from '@angular/router';    // emplacement des futures pa
 import { Evenements } from './services/evenements';
 
 
-class app {
- protected readonly service = inject(Evenements);
-}
-
-Component({
+@Component({
   selector: 'app-root',           // la balise <app-root> de index.html
   imports: [RouterOutlet],        // ce que le HTML peut utiliser
   templateUrl: './app.html',      // fichier d'affichage
@@ -15,4 +11,5 @@ Component({
 })
 export class App {                // la classe du composant
   protected readonly title = signal('EventHub'); // boîte contenant le titre
+  protected readonly service = inject(Evenements);
 }
