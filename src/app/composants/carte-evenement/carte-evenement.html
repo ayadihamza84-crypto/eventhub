@@ -1,0 +1,6 @@
+<article class="carte">
+  <h2>{{ evenement().titre }}</h2>
+  <p>{{ evenement().club }}</p>
+  <p>{{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p> <!-- | = pipe, met en forme -->
+  <p>{{ evenement().lieu }}</p>
+</article>

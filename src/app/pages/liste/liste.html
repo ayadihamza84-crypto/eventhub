@@ -1,0 +1,5 @@
+@for (e of service.evenements(); track e.id) {   <!-- une carte par événement -->
+  <app-carte-evenement [evenement]="e" />        <!-- [ ] envoie e à la carte -->
+} @empty {
+  <p>Aucun événement ne correspond à votre recherche</p>
+}

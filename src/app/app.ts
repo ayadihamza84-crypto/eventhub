@@ -1,15 +1,12 @@
-import { Component, inject, signal } from '@angular/core'; // outils d'Angular
-import { RouterOutlet } from '@angular/router';    // emplacement des futures pages
-import { Evenements } from './services/evenements';
-
+import { Component, signal } from '@angular/core'; // inject supprimé
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-root',           // la balise <app-root> de index.html
-  imports: [RouterOutlet],        // ce que le HTML peut utiliser
-  templateUrl: './app.html',      // fichier d'affichage
-  styleUrl: './app.css',          // fichier de style
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
 })
-export class App {                // la classe du composant
-  protected readonly title = signal('EventHub'); // boîte contenant le titre
-  protected readonly service = inject(Evenements);
+export class App {
+  protected readonly title = signal('EventHub');
 }
