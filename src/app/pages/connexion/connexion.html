@@ -1,0 +1,13 @@
+<h2>Connexion</h2>
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+  <input type="email" formControlName="email" placeholder="E-mail">
+  @if (form.controls.email.invalid && form.controls.email.touched) {
+    <p>Saisissez un e-mail valide.</p>
+  }
+  <input type="password" formControlName="motDePasse" placeholder="Mot de passe">
+  @if (form.controls.motDePasse.invalid && form.controls.motDePasse.touched) {
+    <p>Le mot de passe est obligatoire.</p>
+  }
+  <button type="submit">Se connecter</button>
+</form>
+<p>{{ erreur() }}</p>
