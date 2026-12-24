@@ -1,1 +1,33 @@
-<p>nouvel-evenement works!</p>
+<h2>Nouvel événement</h2>
+<form [formGroup]="form" (ngSubmit)="publier()">
+  <p><label>Titre <input formControlName="titre"></label></p>
+  @if (form.controls.titre.invalid && form.controls.titre.touched) { <p>Titre : 5 à 60 caractères.</p> }
+
+  <p><label>Description <textarea formControlName="description"></textarea></label></p>
+  @if (form.controls.description.invalid && form.controls.description.touched) { <p>20 caractères minimum.</p> }
+
+  <p><label>Catégorie
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </label></p>
+
+  <p><label>Club <input formControlName="club"></label></p>
+  @if (form.controls.club.invalid && form.controls.club.touched) { <p>Club obligatoire.</p> }
+
+  <p><label>Lieu <input formControlName="lieu"></label></p>
+  @if (form.controls.lieu.invalid && form.controls.lieu.touched) { <p>Lieu obligatoire.</p> }
+
+  <p><label>Date et heure <input type="datetime-local" formControlName="date"></label></p>
+  @if (form.controls.date.invalid && form.controls.date.touched) { <p>Choisissez une date future.</p> }
+
+  <p><label>Capacité <input type="number" formControlName="capacite"></label></p>
+  @if (form.controls.capacite.invalid && form.controls.capacite.touched) { <p>Entier, minimum 5.</p> }
+
+  <p><label><input type="checkbox" formControlName="gratuit"> Gratuit</label></p>
+
+  <button type="submit" [disabled]="form.invalid">Publier</button>
+</form>
