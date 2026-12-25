@@ -1,2 +1,5 @@
 .carte { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
 .terminee { opacity: 0.5; } /* grisé */
+.carte { position: relative; }
+h2 a::after { content: ''; position: absolute; inset: 0; } /* toute la carte */
+button { position: relative; z-index: 1; }                 /* favoris reste cliquable */
